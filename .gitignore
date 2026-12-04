@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+
+# Review folders: downloaded records and the databases' replies stay out of the repository
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+raw/
+exports/
+
+# Editors and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local settings of Claude Code
+.claude/settings.local.json

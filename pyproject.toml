@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "litquery"
+version = "0.1.0"
+description = "Local MCP server and command line tool that searches Scopus, Web of Science, IEEE Xplore and open indexes with one search string"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=2",
+    "anyio",
+    "pydantic",
+    "httpx>=0.27",
+    "keyring>=24",
+    "rapidfuzz>=3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.urls]
+Repository = "https://github.com/sanketkute/litquery"
+
+[project.scripts]
+litquery = "litquery.cli:main"
+litquery-mcp = "litquery.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
