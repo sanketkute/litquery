@@ -81,20 +81,23 @@ def test_wos_title_and_title_abstract(sources):
     assert any("no title-plus-abstract field" in note for note in tr.warnings)
 
 
-def test_ieee_metadata_scope(sources):
+def test_ieee_all_metadata_scope_goes_in_querytext(sources):
+    # The meta_data parameter finds nothing for a query in brackets; querytext matches the website.
     tr = translate(sources, "ieee", PLAIN, year_from=2019, year_to=2026)
     assert tr.native == '("discrete event simulation" AND ("large language model" OR LLM))'
-    assert tr.params == {"search_param": "meta_data", "start_year": 2019, "end_year": 2026}
+    assert tr.params == {"search_param": "querytext", "start_year": 2019, "end_year": 2026}
     assert not tr.approximate
+    assert any("All Metadata" in note for note in tr.warnings)
 
 
-def test_ieee_field_search_is_marked_approximate(sources):
+def test_ieee_field_search_uses_field_names(sources):
     tr = translate(sources, "ieee", "rfid AND sensor", fields="title")
     assert tr.native == '("Document Title":rfid AND "Document Title":sensor)'
     assert tr.params["search_param"] == "querytext"
-    assert tr.approximate
+    assert not tr.approximate
     both = translate(sources, "ieee", "rfid", fields="title_abs")
     assert both.native == '(("Document Title":rfid OR "Abstract":rfid))'
+    assert not both.approximate
 
 
 def test_ieee_warns_about_its_wildcard_limits(sources):

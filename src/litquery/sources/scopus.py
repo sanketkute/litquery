@@ -81,6 +81,25 @@ def _text_of(value: Any) -> str | None:
     return text or None
 
 
+_ISSN = re.compile(r"^(\d{4})-?(\d{3}[\dXx])$")
+
+
+def _issn(value: Any) -> str | None:
+    """Scopus writes ISSNs without the hyphen (23673370); give them the usual form (2367-3370)."""
+    text = _text_of(value)
+    match = _ISSN.match(text) if text else None
+    return f"{match[1]}-{match[2].upper()}" if match else text
+
+
+def _isbn(value: Any) -> str | None:
+    """Scopus writes ISBNs as text in brackets: "[9783032283788]" or "[9781394311736, 9781394311767]"."""
+    text = _text_of(value)
+    if not text:
+        return None
+    parts = (part.strip(" []") for part in text.split(","))
+    return ", ".join(part for part in parts if part) or None
+
+
 def _classify(source: str, response: httpx.Response) -> ApiError | None:
     status = response.status_code
     if status < 400:
@@ -293,8 +312,8 @@ class Scopus(Source):
             volume=_text_of(entry.get("prism:volume")),
             issue=_text_of(entry.get("prism:issueIdentifier")),
             pages=_text_of(entry.get("prism:pageRange")),
-            issn=_text_of(entry.get("prism:issn")) or _text_of(entry.get("prism:eIssn")),
-            isbn=_text_of(entry.get("prism:isbn")),
+            issn=_issn(entry.get("prism:issn")) or _issn(entry.get("prism:eIssn")),
+            isbn=_isbn(entry.get("prism:isbn")),
             cited_by=to_int(entry.get("citedby-count")),
             extra={
                 k: v

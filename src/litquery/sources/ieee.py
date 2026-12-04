@@ -1,12 +1,13 @@
 """IEEE Xplore Metadata Search API.
 
-IEEE's documentation is thin and partly contradictory, so two things here are
-choices to confirm against the live API with a real key:
+Every search goes in ``querytext``. Checked against the live API and the website:
 
-* The default scope uses the ``meta_data`` parameter (metadata fields and
-  abstract), the closest documented match to the website's "All Metadata".
-* Title-only and title-plus-abstract searches use field names inside
-  ``querytext`` and are marked approximate until confirmed.
+* ``querytext`` without field names searches the "All Metadata" scope, and its
+  totals equal the website's All Metadata search.
+* Field names inside ``querytext`` ("Document Title", "Abstract") give the same
+  totals as the same command search on the website.
+* The ``meta_data`` parameter finds nothing when the query is wrapped in
+  brackets, so it is not used.
 """
 
 from __future__ import annotations
@@ -94,29 +95,21 @@ class Ieee(Source):
         check_fields(fields)
         year_from, year_to = check_years(year_from, year_to)
         warnings = wildcard_notes(node, self.label, question=False, in_phrase=False, max_words=2)
-        approximate = False
         if fields == "tak":
             native = f"({_Renderer().render(node)})"
-            search_param = "meta_data"
             warnings.append(
-                "IEEE Xplore is searched in its metadata scope (title, abstract, index terms and "
-                "other metadata fields), the counterpart of the website's All Metadata search."
+                "IEEE Xplore is searched in its All Metadata scope (title, abstract, index terms and "
+                "other metadata fields), as the website's All Metadata search does."
             )
         else:
             names = ["Document Title"] if fields == "title" else ["Document Title", "Abstract"]
             native = f"({_FieldRenderer(names).render(node)})"
-            search_param = "querytext"
-            approximate = True
-            warnings.append(
-                "Field-restricted searching through the IEEE API is not confirmed to behave like "
-                "the website. Check the count against the website before relying on it."
-            )
-        params: dict[str, Any] = {"search_param": search_param}
+        params: dict[str, Any] = {"search_param": "querytext"}
         if year_from is not None:
             params["start_year"] = year_from
         if year_to is not None:
             params["end_year"] = year_to
-        return Translation(native=native, params=params, warnings=warnings, approximate=approximate)
+        return Translation(native=native, params=params, warnings=warnings)
 
     def native(self, text: str, *, year_from=None, year_to=None) -> Translation:
         year_from, year_to = check_years(year_from, year_to)

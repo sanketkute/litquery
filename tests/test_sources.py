@@ -68,10 +68,32 @@ def test_scopus_reads_a_record_from_the_complete_view(tmp_path):
     assert rec.keywords == ["Simulation", "Digital twin"]
     assert rec.doc_type == "Article"
     assert rec.url.startswith("https://www.scopus.com/")
-    assert (rec.volume, rec.issue, rec.pages, rec.issn) == ("12", "3", "100-110", "17477778")
+    assert (rec.volume, rec.issue, rec.pages, rec.issn) == ("12", "3", "100-110", "1747-7778")
     assert rec.cited_by == 3
     assert rec.extra == {"scopus_id": "85003", "aggregation_type": "Journal"}
     assert page.total == 60
+
+
+@pytest.mark.parametrize(
+    "isbn, expected",
+    [
+        ([{"@_fa": "true", "$": "[9783032283788]"}], "9783032283788"),
+        ([{"@_fa": "true", "$": "[9781394311736, 9781394311767]"}], "9781394311736, 9781394311767"),
+        ([{"@_fa": "true", "$": "[]"}], None),
+        ("978-3-16-148410-0", "978-3-16-148410-0"),
+    ],
+)
+def test_scopus_isbn_loses_the_brackets_scopus_puts_around_it(tmp_path, isbn, expected):
+    entry = world.scopus_entry(3, True) | {"prism:isbn": isbn}
+    assert scopus(tmp_path, World())._record(entry).isbn == expected
+
+
+def test_scopus_issn_gets_its_hyphen_and_falls_back_to_the_eissn(tmp_path):
+    source = scopus(tmp_path, World())
+    entry = world.scopus_entry(3, True) | {"prism:issn": None, "prism:eIssn": "1062922x"}
+    assert source._record(entry).issn == "1062-922X"
+    entry = world.scopus_entry(3, True) | {"prism:issn": "not an issn"}
+    assert source._record(entry).issn == "not an issn"
 
 
 def test_scopus_pages_with_the_cursor(tmp_path):
@@ -252,7 +274,7 @@ def test_ieee_request(tmp_path):
     assert dict(w.calls("ieee")[0].url.params) == {
         "apikey": KEYS["ieee_api_key"],
         "format": "json",
-        "meta_data": '("digital twin" AND simulation)',
+        "querytext": '("digital twin" AND simulation)',
         "max_records": "200",
         "start_record": "1",
         "start_year": "2019",

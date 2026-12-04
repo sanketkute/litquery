@@ -117,7 +117,7 @@ The [reference](docs/reference.md) lists all twelve tools, the syntax of search 
 
 ## Limits
 
-- This is version 0.1. Semantic Scholar, OpenAlex, CORE and Crossref are checked against the live services. Scopus, Web of Science and IEEE Xplore pass their tests against simulated replies and have not yet run with real keys.
+- This is version 0.1. All seven services have been checked with real keys, and the IEEE Xplore counts match the IEEE website.
 - So far litquery has been developed and tested only on Windows.
 - litquery does not screen records or fetch full texts. Export to Rayyan, ASReview, Covidence or Zotero for that.
 - `fill_abstracts` finds many of the abstracts that Scopus and Web of Science leave out, but some stay missing.
