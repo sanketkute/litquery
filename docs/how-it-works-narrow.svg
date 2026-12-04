@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="642" viewBox="0 0 420 642" role="img">
+  <title>How a search runs: count, run_search across six databases, dedupe, fill_abstracts, export</title>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+    .mark { fill: #ffe14a; }
+    .on { fill: #1f2328; }
+    .paper { fill: #f6f8fa; stroke: #d0d7de; }
+    .field { fill: #ffffff; stroke: #d0d7de; }
+    .ink { fill: #1f2328; }
+    .soft { fill: #59636e; }
+    .rule { fill: none; stroke: #d0d7de; }
+    .line { fill: none; stroke: #1f2328; }
+    .track { fill: none; stroke: #8c959f; }
+    .stop { fill: #f6f8fa; stroke: #1f2328; }
+    .gap { fill: #f6f8fa; }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #151b23; stroke: #3d444d; }
+      .field { fill: #0d1117; stroke: #3d444d; }
+      .ink { fill: #e6edf3; }
+      .soft { fill: #9198a1; }
+      .rule { fill: none; stroke: #3d444d; }
+      .line { fill: none; stroke: #e6edf3; }
+      .track { fill: none; stroke: #656c76; }
+      .stop { fill: #151b23; stroke: #e6edf3; }
+      .gap { fill: #151b23; }
+    }
+  </style>
+  <rect class="paper" x="0.5" y="0.5" width="419" height="641" rx="10"/>
+  <path class="track" stroke-width="1.5" d="M40 108C40 131 15 131 15 154V288C15 311 40 311 40 334M40 108C40 131 25 131 25 154V288C25 311 40 311 40 334M40 108C40 131 35 131 35 154V288C35 311 40 311 40 334M40 108C40 131 45 131 45 154V288C45 311 40 311 40 334M40 108C40 131 55 131 55 154V288C55 311 40 311 40 334M40 108C40 131 65 131 65 154V288C65 311 40 311 40 334"/>
+  <text class="ink" x="84" y="170.5" font-size="13">Scopus</text>
+  <text class="ink" x="84" y="192.5" font-size="13">Web of Science</text>
+  <text class="ink" x="84" y="214.5" font-size="13">IEEE Xplore</text>
+  <text class="ink" x="84" y="236.5" font-size="13">Semantic Scholar</text>
+  <text class="ink" x="84" y="258.5" font-size="13">OpenAlex</text>
+  <text class="ink" x="84" y="280.5" font-size="13">CORE</text>
+  <path class="line" stroke-width="2" d="M40 44V108M40 334V462"/>
+  <circle class="stop" cx="40" cy="44" r="5.5" stroke-width="2"/>
+  <rect class="mark" x="78" y="34.5" width="51" height="19.5" rx="3"/>
+  <text class="mono on" x="84" y="48.5" font-size="13" textLength="39" lengthAdjust="spacing">count</text>
+  <text class="soft" x="84" y="72" font-size="12.5">Hits per database, nothing fetched yet</text>
+  <circle class="stop" cx="40" cy="108" r="5.5" stroke-width="2"/>
+  <rect class="mark" x="78" y="98.5" width="90" height="19.5" rx="3"/>
+  <text class="mono on" x="84" y="112.5" font-size="13" textLength="78" lengthAdjust="spacing">run_search</text>
+  <text class="soft" x="84" y="136" font-size="12.5">Every record, page by page</text>
+  <circle class="stop" cx="40" cy="334" r="5.5" stroke-width="2"/>
+  <rect class="mark" x="78" y="324.5" width="58.8" height="19.5" rx="3"/>
+  <text class="mono on" x="84" y="338.5" font-size="13" textLength="46.8" lengthAdjust="spacing">dedupe</text>
+  <text class="soft" x="84" y="362" font-size="12.5">One entry per paper</text>
+  <circle class="stop" cx="40" cy="398" r="5.5" stroke-width="2"/>
+  <rect class="mark" x="78" y="388.5" width="121.2" height="19.5" rx="3"/>
+  <text class="mono on" x="84" y="402.5" font-size="13" textLength="109.2" lengthAdjust="spacing">fill_abstracts</text>
+  <text class="soft" x="84" y="426" font-size="12.5">Missing abstracts, looked up by DOI</text>
+  <circle class="stop" cx="40" cy="462" r="5.5" stroke-width="2"/>
+  <rect class="mark" x="78" y="452.5" width="58.8" height="19.5" rx="3"/>
+  <text class="mono on" x="84" y="466.5" font-size="13" textLength="46.8" lengthAdjust="spacing">export</text>
+  <text class="soft" x="84" y="490" font-size="12.5">RIS, BibTeX or CSV</text>
+  <rect class="field" x="12.5" y="516.5" width="395" height="112" rx="8"/>
+  <text class="ink" x="28" y="544" font-size="13.5" font-weight="600">Kept in the review folder</text>
+  <text class="mono ink" x="28" y="570" font-size="12.5" textLength="30" lengthAdjust="spacing">raw/</text>
+  <text class="soft" x="152" y="570" font-size="12.5">every reply as it arrived</text>
+  <text class="mono ink" x="28" y="592" font-size="12.5" textLength="112.5" lengthAdjust="spacing">litquery.sqlite</text>
+  <text class="soft" x="152" y="592" font-size="12.5">records and the search log</text>
+  <text class="mono ink" x="28" y="614" font-size="12.5" textLength="60" lengthAdjust="spacing">exports/</text>
+  <text class="soft" x="152" y="614" font-size="12.5">the files you export</text>
+</svg>

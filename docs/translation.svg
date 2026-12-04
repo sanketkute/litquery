@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="326" viewBox="0 0 880 326" role="img">
+  <title>The search string "digital twin" AND (warehouse OR logistics) as litquery writes it for each of six databases</title>
+  <!-- Monospace characters sit on a grid of 0.6 x font size, so a yellow mark starts at x + 0.6 x size x position. A bracket right next to a mark is moved a tenth of the font size away from it. -->
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+    .mark { fill: #ffe14a; }
+    .on { fill: #1f2328; }
+    .paper { fill: #f6f8fa; stroke: #d0d7de; }
+    .field { fill: #ffffff; stroke: #d0d7de; }
+    .ink { fill: #1f2328; }
+    .soft { fill: #59636e; }
+    .rule { fill: none; stroke: #d0d7de; }
+    .line { fill: none; stroke: #1f2328; }
+    .track { fill: none; stroke: #8c959f; }
+    .stop { fill: #f6f8fa; stroke: #1f2328; }
+    .gap { fill: #f6f8fa; }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #151b23; stroke: #3d444d; }
+      .field { fill: #0d1117; stroke: #3d444d; }
+      .ink { fill: #e6edf3; }
+      .soft { fill: #9198a1; }
+      .rule { fill: none; stroke: #3d444d; }
+      .line { fill: none; stroke: #e6edf3; }
+      .track { fill: none; stroke: #656c76; }
+      .stop { fill: #151b23; stroke: #e6edf3; }
+      .gap { fill: #151b23; }
+    }
+  </style>
+  <rect class="paper" x="0.5" y="0.5" width="879" height="325" rx="10"/>
+  <path class="rule" d="M38.5 66V267.5q0 6 6 6h6M38.5 113.5h12M38.5 145.5h12M38.5 177.5h12M38.5 209.5h12M38.5 241.5h12"/>
+  <rect class="field" x="174.5" y="24.5" width="681" height="48" rx="8"/>
+  <text class="soft" x="32" y="54" font-size="13.5">You write</text>
+  <rect class="mark" x="188" y="34" width="163.6" height="29" rx="3"/>
+  <rect class="mark" x="416" y="34" width="106.6" height="29" rx="3"/>
+  <rect class="mark" x="564.2" y="34" width="106.6" height="29" rx="3"/>
+  <text class="mono on" x="190" y="55" font-size="19" font-weight="600" textLength="159.6" lengthAdjust="spacing">"digital twin"</text>
+  <text class="mono ink" x="361" y="55" font-size="19" font-weight="600" textLength="34.2" lengthAdjust="spacing">AND</text>
+  <text class="mono ink" x="404.7" y="55" font-size="19" font-weight="600" textLength="11.4" lengthAdjust="spacing">(</text>
+  <text class="mono on" x="418" y="55" font-size="19" font-weight="600" textLength="102.6" lengthAdjust="spacing">warehouse</text>
+  <text class="mono ink" x="532" y="55" font-size="19" font-weight="600" textLength="22.8" lengthAdjust="spacing">OR</text>
+  <text class="mono on" x="566.2" y="55" font-size="19" font-weight="600" textLength="102.6" lengthAdjust="spacing">logistics</text>
+  <text class="mono ink" x="670.7" y="55" font-size="19" font-weight="600" textLength="11.4" lengthAdjust="spacing">)</text>
+  <text class="ink" x="54" y="118" font-size="13.5" font-weight="600">Scopus</text>
+  <rect class="mark" x="297.7" y="104" width="112.2" height="19.5" rx="3"/>
+  <rect class="mark" x="453.7" y="104" width="73.2" height="19.5" rx="3"/>
+  <rect class="mark" x="555.1" y="104" width="73.2" height="19.5" rx="3"/>
+  <text class="mono ink" x="188.7" y="118" font-size="13" textLength="109.2" lengthAdjust="spacing">TITLE-ABS-KEY(</text>
+  <text class="mono on" x="299.2" y="118" font-size="13" textLength="109.2" lengthAdjust="spacing">"digital twin"</text>
+  <text class="mono ink" x="416.2" y="118" font-size="13" textLength="23.4" lengthAdjust="spacing">AND</text>
+  <text class="mono ink" x="446.1" y="118" font-size="13" textLength="7.8" lengthAdjust="spacing">(</text>
+  <text class="mono on" x="455.2" y="118" font-size="13" textLength="70.2" lengthAdjust="spacing">warehouse</text>
+  <text class="mono ink" x="533.2" y="118" font-size="13" textLength="15.6" lengthAdjust="spacing">OR</text>
+  <text class="mono on" x="556.6" y="118" font-size="13" textLength="70.2" lengthAdjust="spacing">logistics</text>
+  <text class="mono ink" x="628.1" y="118" font-size="13" textLength="15.6" lengthAdjust="spacing">))</text>
+  <text class="ink" x="54" y="150" font-size="13.5" font-weight="600">Web of Science</text>
+  <rect class="mark" x="219.7" y="136" width="112.2" height="19.5" rx="3"/>
+  <rect class="mark" x="375.7" y="136" width="73.2" height="19.5" rx="3"/>
+  <rect class="mark" x="477.1" y="136" width="73.2" height="19.5" rx="3"/>
+  <text class="mono ink" x="188.7" y="150" font-size="13" textLength="31.2" lengthAdjust="spacing">TS=(</text>
+  <text class="mono on" x="221.2" y="150" font-size="13" textLength="109.2" lengthAdjust="spacing">"digital twin"</text>
+  <text class="mono ink" x="338.2" y="150" font-size="13" textLength="23.4" lengthAdjust="spacing">AND</text>
+  <text class="mono ink" x="368.1" y="150" font-size="13" textLength="7.8" lengthAdjust="spacing">(</text>
+  <text class="mono on" x="377.2" y="150" font-size="13" textLength="70.2" lengthAdjust="spacing">warehouse</text>
+  <text class="mono ink" x="455.2" y="150" font-size="13" textLength="15.6" lengthAdjust="spacing">OR</text>
+  <text class="mono on" x="478.6" y="150" font-size="13" textLength="70.2" lengthAdjust="spacing">logistics</text>
+  <text class="mono ink" x="550.1" y="150" font-size="13" textLength="15.6" lengthAdjust="spacing">))</text>
+  <text class="ink" x="54" y="182" font-size="13.5" font-weight="600">IEEE Xplore</text>
+  <rect class="mark" x="196.3" y="168" width="112.2" height="19.5" rx="3"/>
+  <rect class="mark" x="352.3" y="168" width="73.2" height="19.5" rx="3"/>
+  <rect class="mark" x="453.7" y="168" width="73.2" height="19.5" rx="3"/>
+  <text class="mono ink" x="188.7" y="182" font-size="13" textLength="7.8" lengthAdjust="spacing">(</text>
+  <text class="mono on" x="197.8" y="182" font-size="13" textLength="109.2" lengthAdjust="spacing">"digital twin"</text>
+  <text class="mono ink" x="314.8" y="182" font-size="13" textLength="23.4" lengthAdjust="spacing">AND</text>
+  <text class="mono ink" x="344.7" y="182" font-size="13" textLength="7.8" lengthAdjust="spacing">(</text>
+  <text class="mono on" x="353.8" y="182" font-size="13" textLength="70.2" lengthAdjust="spacing">warehouse</text>
+  <text class="mono ink" x="431.8" y="182" font-size="13" textLength="15.6" lengthAdjust="spacing">OR</text>
+  <text class="mono on" x="455.2" y="182" font-size="13" textLength="70.2" lengthAdjust="spacing">logistics</text>
+  <text class="mono ink" x="526.7" y="182" font-size="13" textLength="15.6" lengthAdjust="spacing">))</text>
+  <text class="ink" x="54" y="214" font-size="13.5" font-weight="600">Semantic Scholar</text>
+  <rect class="mark" x="188.5" y="200" width="112.2" height="19.5" rx="3"/>
+  <rect class="mark" x="328.9" y="200" width="73.2" height="19.5" rx="3"/>
+  <rect class="mark" x="422.5" y="200" width="73.2" height="19.5" rx="3"/>
+  <text class="mono on" x="190" y="214" font-size="13" textLength="109.2" lengthAdjust="spacing">"digital twin"</text>
+  <text class="mono ink" x="307" y="214" font-size="13" textLength="7.8" lengthAdjust="spacing">+</text>
+  <text class="mono ink" x="321.3" y="214" font-size="13" textLength="7.8" lengthAdjust="spacing">(</text>
+  <text class="mono on" x="330.4" y="214" font-size="13" textLength="70.2" lengthAdjust="spacing">warehouse</text>
+  <text class="mono ink" x="408.4" y="214" font-size="13" textLength="7.8" lengthAdjust="spacing">|</text>
+  <text class="mono on" x="424" y="214" font-size="13" textLength="70.2" lengthAdjust="spacing">logistics</text>
+  <text class="mono ink" x="495.5" y="214" font-size="13" textLength="7.8" lengthAdjust="spacing">)</text>
+  <text class="ink" x="54" y="246" font-size="13.5" font-weight="600">OpenAlex</text>
+  <rect class="mark" x="438.1" y="232" width="112.2" height="19.5" rx="3"/>
+  <rect class="mark" x="594.1" y="232" width="73.2" height="19.5" rx="3"/>
+  <rect class="mark" x="695.5" y="232" width="73.2" height="19.5" rx="3"/>
+  <text class="mono ink" x="188.7" y="246" font-size="13" textLength="249.6" lengthAdjust="spacing">title_abstract_keywords.search:(</text>
+  <text class="mono on" x="439.6" y="246" font-size="13" textLength="109.2" lengthAdjust="spacing">"digital twin"</text>
+  <text class="mono ink" x="556.6" y="246" font-size="13" textLength="23.4" lengthAdjust="spacing">AND</text>
+  <text class="mono ink" x="586.5" y="246" font-size="13" textLength="7.8" lengthAdjust="spacing">(</text>
+  <text class="mono on" x="595.6" y="246" font-size="13" textLength="70.2" lengthAdjust="spacing">warehouse</text>
+  <text class="mono ink" x="673.6" y="246" font-size="13" textLength="15.6" lengthAdjust="spacing">OR</text>
+  <text class="mono on" x="697" y="246" font-size="13" textLength="70.2" lengthAdjust="spacing">logistics</text>
+  <text class="mono ink" x="768.5" y="246" font-size="13" textLength="15.6" lengthAdjust="spacing">))</text>
+  <text class="ink" x="54" y="278" font-size="13.5" font-weight="600">CORE</text>
+  <rect class="mark" x="243.1" y="264" width="112.2" height="19.5" rx="3"/>
+  <rect class="mark" x="453.7" y="264" width="112.2" height="19.5" rx="3"/>
+  <text class="mono ink" x="190" y="278" font-size="13" textLength="54.6" lengthAdjust="spacing">(title:</text>
+  <text class="mono on" x="244.6" y="278" font-size="13" textLength="109.2" lengthAdjust="spacing">"digital twin"</text>
+  <text class="mono ink" x="361.6" y="278" font-size="13" textLength="15.6" lengthAdjust="spacing">OR</text>
+  <text class="mono ink" x="385" y="278" font-size="13" textLength="70.2" lengthAdjust="spacing">abstract:</text>
+  <text class="mono on" x="455.2" y="278" font-size="13" textLength="109.2" lengthAdjust="spacing">"digital twin"</text>
+  <text class="mono ink" x="565.7" y="278" font-size="13" textLength="7.8" lengthAdjust="spacing">)</text>
+  <text class="mono ink" x="580" y="278" font-size="13" textLength="23.4" lengthAdjust="spacing">AND</text>
+  <rect class="mark" x="250.9" y="286" width="73.2" height="19.5" rx="3"/>
+  <rect class="mark" x="422.5" y="286" width="73.2" height="19.5" rx="3"/>
+  <rect class="mark" x="586.3" y="286" width="73.2" height="19.5" rx="3"/>
+  <rect class="mark" x="757.9" y="286" width="73.2" height="19.5" rx="3"/>
+  <text class="mono ink" x="190" y="300" font-size="13" textLength="62.4" lengthAdjust="spacing">((title:</text>
+  <text class="mono on" x="252.4" y="300" font-size="13" textLength="70.2" lengthAdjust="spacing">warehouse</text>
+  <text class="mono ink" x="330.4" y="300" font-size="13" textLength="15.6" lengthAdjust="spacing">OR</text>
+  <text class="mono ink" x="353.8" y="300" font-size="13" textLength="70.2" lengthAdjust="spacing">abstract:</text>
+  <text class="mono on" x="424" y="300" font-size="13" textLength="70.2" lengthAdjust="spacing">warehouse</text>
+  <text class="mono ink" x="495.5" y="300" font-size="13" textLength="7.8" lengthAdjust="spacing">)</text>
+  <text class="mono ink" x="509.8" y="300" font-size="13" textLength="15.6" lengthAdjust="spacing">OR</text>
+  <text class="mono ink" x="533.2" y="300" font-size="13" textLength="54.6" lengthAdjust="spacing">(title:</text>
+  <text class="mono on" x="587.8" y="300" font-size="13" textLength="70.2" lengthAdjust="spacing">logistics</text>
+  <text class="mono ink" x="665.8" y="300" font-size="13" textLength="15.6" lengthAdjust="spacing">OR</text>
+  <text class="mono ink" x="689.2" y="300" font-size="13" textLength="70.2" lengthAdjust="spacing">abstract:</text>
+  <text class="mono on" x="759.4" y="300" font-size="13" textLength="70.2" lengthAdjust="spacing">logistics</text>
+  <text class="mono ink" x="830.9" y="300" font-size="13" textLength="15.6" lengthAdjust="spacing">))</text>
+</svg>

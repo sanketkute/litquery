@@ -1,105 +1,87 @@
-# litquery
+<p align="center">
+  <img src="docs/banner.svg" width="400" alt="litquery">
+</p>
 
-[Install](#install) / [Sources](#sources) / [Tools](#tools) / [How it works](#how-it-works)
+<p align="center">
+  <a href="#install">Install</a> /
+  <a href="#sources">Sources</a> /
+  <a href="#how-it-works">How it works</a> /
+  <a href="docs/reference.md">Reference</a>
+</p>
 
-A local MCP server and command line tool that:
+A local MCP server and command-line tool for literature searches, quick or systematic, that:
 
-- Searches Scopus, Web of Science, IEEE Xplore and three open indexes with one search string
-- Keeps the records, the databases' original replies and a log of every search in a folder on your computer
+- Searches Scopus, Web of Science, IEEE Xplore, Semantic Scholar, OpenAlex and CORE with one search string
+- Keeps the records and a log of every search in a folder on your computer
 - Removes duplicates, fills in missing abstracts and exports RIS, BibTeX or CSV
-- Uses your own API keys, which stay in the credential store of your operating system
 
-It was written for systematic literature reviews, where every search has to be reported. It serves just as well for a quick look at what exists on a topic.
+<p align="center">
+  <picture>
+    <source media="(max-width: 767px)" srcset="docs/translation-narrow.svg">
+    <img src="docs/translation.svg" alt="The search string &quot;digital twin&quot; AND (warehouse OR logistics) and, below it, the query litquery sends to each of six databases. The three search terms are highlighted in every query. The table below lists the queries as text.">
+  </picture>
+</p>
 
-## One search string, six databases
+You write the search string once. Every answer shows the query each database received, with a note where a database could not do exactly what the string asks.
 
-```
-("digital twin" OR "cyber-physical system") AND warehouse AND simulat*
-```
+<details>
+<summary>The six queries as text</summary>
 
-| Source | What is sent |
-| --- | --- |
-| Scopus | `TITLE-ABS-KEY(("digital twin" OR "cyber-physical system") AND warehouse AND simulat*)` |
-| Web of Science | `TS=(("digital twin" OR "cyber-physical system") AND warehouse AND simulat*)` |
-| IEEE Xplore | `(("digital twin" OR "cyber-physical system") AND warehouse AND simulat*)`, searched in the metadata fields |
-| Semantic Scholar | `("digital twin" \| "cyber-physical system") + warehouse + simulat*` |
-| OpenAlex | `title_abstract_keywords.search:(("digital twin" OR "cyber-physical system") AND warehouse),title_abstract_keywords.search.exact:(simulat*)` |
-| CORE | refused: CORE does not expand wildcards |
+| Database | Query sent | Where it differs from the string |
+| --- | --- | --- |
+| Scopus | `TITLE-ABS-KEY("digital twin" AND (warehouse OR logistics))` | no difference |
+| Web of Science | `TS=("digital twin" AND (warehouse OR logistics))` | also searches Keywords Plus |
+| IEEE Xplore | `("digital twin" AND (warehouse OR logistics))` | searches all metadata fields |
+| Semantic Scholar | `"digital twin" + (warehouse \| logistics)` | title and abstract only |
+| OpenAlex | `title_abstract_keywords.search:("digital twin" AND (warehouse OR logistics))` | matches word stems |
+| CORE | `(title:"digital twin" OR abstract:"digital twin") AND ((title:warehouse OR abstract:warehouse) OR (title:logistics OR abstract:logistics))` | title and abstract only |
 
-Every answer carries the query that was sent. Where a database cannot do exactly what the string asks, the answer says so: a warning for a small difference (the topic search of Web of Science also covers Keywords Plus), the mark `approximate` for a larger one, and a refusal with a way out where it cannot be done at all.
+</details>
 
 ## Sources
 
-| Source | Role | API key | Abstracts | Good to know |
-| --- | --- | --- | --- | --- |
-| Scopus | main | required | on the university network, over VPN or with an institutional token | weekly allowance set by Elsevier |
-| Web of Science | main | required (Starter API) | never | 50 records per call, daily allowance by plan, first 100,000 records of a search |
-| IEEE Xplore | main | required | yes | about 200 calls a day, 200 records per call |
-| Semantic Scholar | extra | optional | most records | title and abstract only; without a key all anonymous users share one small allowance |
-| OpenAlex | extra | optional, free | most records | matches word stems, so `model` also finds `models` |
-| CORE | extra | optional | some records | no NOT, no wildcards, first 10,000 records of a search |
-| Crossref | lookup | none | some records | asked for abstracts by DOI, never searched |
+Scopus, Web of Science and IEEE Xplore are the main databases and need your own API key. Semantic Scholar, OpenAlex and CORE are open indexes that also work without one.
 
-ACM Digital Library and Google Scholar have no API. Export RIS or BibTeX from the website (for Google Scholar through Publish or Perish) and add the file with `import_file`.
+| Source | API key | Abstracts | Good to know |
+| --- | --- | --- | --- |
+| Scopus | required | on campus, VPN or with an institutional token | weekly allowance |
+| Web of Science | required | none | needs the Starter API |
+| IEEE Xplore | required | yes | about 200 calls a day |
+| Semantic Scholar | optional | most records | title and abstract only |
+| OpenAlex | optional | most records | matches word stems |
+| CORE | optional | some records | no NOT, no wildcards |
+
+litquery also asks Crossref for missing abstracts by DOI. ACM Digital Library and Google Scholar have no API. Export RIS or BibTeX from the website (for Google Scholar through Publish or Perish) and add the file with `import_file`.
 
 ## Install
 
-Python 3.11 or newer.
+You need Python 3.11 or newer.
 
 ```
 git clone https://github.com/sanketkute/litquery
 cd litquery
 python -m venv .venv
-```
-
-Windows:
-
-```
 .venv\Scripts\pip install -e .
 ```
 
-macOS and Linux:
+On macOS and Linux the programs are in `.venv/bin` instead of `.venv\Scripts`.
 
-```
-.venv/bin/pip install -e .
-```
-
-This puts two programs into `.venv\Scripts` (Windows) or `.venv/bin`: `litquery`, the command line tool, and `litquery-mcp`, the MCP server.
-
-### Keys
+Store your API keys. The prompt hides what you paste, Enter skips a key, and the keys go into the credential store of your operating system.
 
 ```
 .venv\Scripts\litquery keys setup
 ```
 
-This asks for each key in turn. What you paste is not shown, and Enter skips a key. The keys go into the credential store of the operating system (Credential Manager on Windows, Keychain on macOS, Secret Service on Linux) under the name `litquery`. At the end each service is contacted once to confirm that its key works.
-
-| Key | Where to get it | |
-| --- | --- | --- |
-| `scopus_api_key` | [dev.elsevier.com](https://dev.elsevier.com) | |
-| `scopus_insttoken` | Elsevier, through your library | optional; gives abstracts away from the university network |
-| `wos_api_key` | [developer.clarivate.com](https://developer.clarivate.com) | subscribe to the Web of Science Starter API |
-| `ieee_api_key` | [developer.ieee.org](https://developer.ieee.org) | |
-| `semanticscholar_api_key` | [semanticscholar.org/product/api](https://www.semanticscholar.org/product/api) | optional |
-| `openalex_api_key` | [openalex.org/settings/api](https://openalex.org/settings/api) | optional, free |
-| `core_api_key` | [core.ac.uk/services/api](https://core.ac.uk/services/api) | optional |
-| `contact_email` | | optional; sent to Crossref with each lookup, which then answers faster |
-
-A key can also come from an environment variable, which takes precedence over the stored one: `LITQUERY_SCOPUS_API_KEY`, `LITQUERY_SCOPUS_INSTTOKEN`, `LITQUERY_WOS_API_KEY`, `LITQUERY_IEEE_API_KEY`, `LITQUERY_S2_API_KEY`, `LITQUERY_OPENALEX_API_KEY`, `LITQUERY_CORE_API_KEY`, `LITQUERY_CONTACT_EMAIL`.
-
-### Connect it to Claude
-
-Claude Code, with the full path of the server program:
+Add the server to Claude Code with the full path of `litquery-mcp`:
 
 ```
 claude mcp add -s user litquery -- C:\path\to\litquery\.venv\Scripts\litquery-mcp.exe
 ```
 
-```
-claude mcp add -s user litquery -- /path/to/litquery/.venv/bin/litquery-mcp
-```
+<details>
+<summary>Claude Desktop, Cursor and other clients</summary>
 
-Claude Desktop, Cursor and other clients that read an `mcpServers` block:
+Clients that read an `mcpServers` block take this entry:
 
 ```json
 {
@@ -111,101 +93,42 @@ Claude Desktop, Cursor and other clients that read an `mcpServers` block:
 }
 ```
 
+</details>
+
 Then ask, for example:
 
-> Create a review in D:\reviews\warehouse-twins. Count the hits for ("digital twin" OR "cyber-physical system") AND warehouse AND simulat* from 2015 on in the main databases and show me five records from Scopus.
-
-## Tools
-
-| Tool | Command line | What it does |
-| --- | --- | --- |
-| `status` | `litquery status [--check]` | Which keys are stored (never their values), which sources are ready, calls made today. With `check`, one small request to each source. |
-| `init_review` | `litquery init FOLDER` | Creates the folder for one review. |
-| `count` | `litquery count QUERY` | Hits per database, nothing downloaded. For developing the search string. |
-| `preview` | `litquery preview QUERY -s SOURCE` | The first records one database returns. Nothing is stored. |
-| `run_search` | `litquery run QUERY` | Downloads every record into the review, one logged run per source. |
-| `dedupe` | `litquery dedupe` | Groups records of the same work and returns the numbers for a PRISMA flow diagram. |
-| `fill_abstracts` | `litquery fill-abstracts` | Fetches missing abstracts by DOI. |
-| `snowball` | `litquery snowball SEED...` | Follows the citations of seed papers backward and forward through Semantic Scholar. |
-| `find` | `litquery find [TEXT]` | Lists stored records by text, source, run, year or missing abstract. |
-| `import_file` | `litquery import FILE` | Adds a RIS or BibTeX file exported by hand. |
-| `export` | `litquery export` | Writes RIS, BibTeX or CSV to `exports/`. |
-| `search_log` | `litquery log [--write]` | Every search with its date, the exact query, the settings and the counts. |
-
-The command line prints the same JSON the tools return. `litquery <command> --help` lists the options.
-
-## Search strings
-
-- `AND`, `OR` and `NOT` in capitals, `"quoted phrases"`, brackets, `*` for any ending (`simulat*`) and `?` for one character.
-- `fields` says where to search: `tak` for title, abstract and keywords (the default), `title_abs` for title and abstract, `title` for the title only.
-- `year_from` and `year_to` limit the publication year.
-- `native` sends one database a query in its own syntax, unchanged: `{"scopus": "TITLE-ABS-KEY(rfid) AND SUBJAREA(ENGI)"}`.
-- A lower-case `and`, two words without an operator between them and an unclosed quotation mark are errors with a hint. The search string is never guessed at.
-
-The command line calls these `--fields`, `--from`, `--to` and `--native SOURCE=QUERY`. Run it inside the review folder, or name the folder with `-r FOLDER`:
-
-```
-litquery init warehouse-twins
-cd warehouse-twins
-litquery count '("digital twin" OR "cyber-physical system") AND warehouse AND simulat*' --from 2015
-litquery run '("digital twin" OR "cyber-physical system") AND warehouse AND simulat*' --from 2015 --label "final search"
-litquery dedupe
-litquery fill-abstracts
-litquery export --format ris
-litquery log --write
-```
-
-The single quotes around the search string work in bash, zsh and PowerShell 7. Windows PowerShell 5.1 drops the inner quotation marks, so use PowerShell 7 there.
+> Create a review in D:\reviews\warehouse-twins. Count the hits for "digital twin" AND (warehouse OR logistics) from 2015 on in the main databases and show me five records from Scopus.
 
 ## How it works
 
-- The search string is parsed once. Each source writes it in its own syntax with explicit brackets, so operator precedence is the same everywhere.
-- A review folder holds `litquery.sqlite` (records, runs and the search log), `raw/` (every reply of every database as it arrived) and `exports/`.
-- A download is one run per source. It stops at the time limit or when a database refuses further calls, and `resume_run_ids` continues it from the page where it stopped.
-- A search that reports more hits than `max_records` (5,000 unless you set it) is refused before anything is downloaded, so a string that is too broad does not use up an API allowance.
-- Records with the same DOI are one work. Where a DOI is missing, the same or nearly the same title counts only together with a shared author name and publication years at most one apart. Records with different DOIs are never merged automatically.
-- Pairs that only look alike are listed in `exports/possible-duplicates.csv`. Your decisions (`merge`, `keep_apart`) are remembered, and a decided pair is not listed again.
-- A missing abstract is taken from another record of the same work, then by DOI from Semantic Scholar, OpenAlex and Crossref. Each abstract keeps a note of where it came from.
-- The search log lists every run with its date, source, search string, the exact query sent, the settings, the hits reported and the records retrieved and new. `search_log` writes it as Markdown and CSV for the methods section.
+<p align="center">
+  <picture>
+    <source media="(max-width: 767px)" srcset="docs/how-it-works-narrow.svg">
+    <img src="docs/how-it-works.svg" alt="A search drawn as a line with five stops: count, run_search, dedupe, fill_abstracts and export. Between run_search and dedupe the line splits into six tracks, one for each database. A box below names what the review folder keeps: raw replies, the record database with the search log, and the exported files.">
+  </picture>
+</p>
 
-## Options
+- `count` asks each database how many records match and downloads nothing, so you can work on the search string without using up an API allowance.
+- `run_search` downloads every record and keeps each reply as it arrived. If a download stops at a time limit or a refusal, you can resume it from the page where it stopped.
+- `dedupe` treats records with the same DOI as one work. Without a DOI it needs the same or nearly the same title, a shared author and publication years at most one apart, and it lists the pairs it is unsure about for you to decide.
+- `search_log` writes every run with its date, the exact query sent and the counts as Markdown and CSV for the methods section of a review.
 
-| Environment variable | Meaning |
-| --- | --- |
-| `LITQUERY_REVIEW_DIR` | The review folder to use when a call names none |
-| `LITQUERY_WOS_DAILY_LIMIT` | Calls per day that your Web of Science plan allows (default 5000) |
-| `LITQUERY_STATE_DIR` | Where the count of today's calls is kept (default `%LOCALAPPDATA%\litquery` on Windows, `~/.local/state/litquery` elsewhere) |
-
-To give Claude a default review folder, add the variable to the server entry:
-
-```
-claude mcp add -s user litquery -e LITQUERY_REVIEW_DIR=D:\reviews\warehouse-twins -- C:\path\to\litquery\.venv\Scripts\litquery-mcp.exe
-```
+The [reference](docs/reference.md) lists all twelve tools, the syntax of search strings, the keys and the options.
 
 ## Limits
 
-- Version 0.1. Semantic Scholar, OpenAlex, CORE and Crossref are checked against the live services. Scopus, Web of Science and IEEE Xplore pass their tests against simulated replies written from the API documentation and have not yet been run with real keys.
-- Developed and tested on Windows so far. It is written to run on macOS and Linux as well, but that is not tested yet.
-- No screening and no full texts. Export to Rayyan, ASReview, Covidence or Zotero for that.
-- The Web of Science Starter API delivers no abstracts, and Scopus delivers them only to subscribers. `fill_abstracts` finds many of the missing ones in the open indexes, not all.
-- The terms of each provider apply to the records you download, for example on how long they may be kept and whether they may be shared.
+- This is version 0.1. Semantic Scholar, OpenAlex, CORE and Crossref are checked against the live services. Scopus, Web of Science and IEEE Xplore pass their tests against simulated replies and have not yet run with real keys.
+- So far litquery has been developed and tested only on Windows.
+- litquery does not screen records or fetch full texts. Export to Rayyan, ASReview, Covidence or Zotero for that.
+- `fill_abstracts` finds many of the abstracts that Scopus and Web of Science leave out, but some stay missing.
+- The terms of each provider apply to the records you download, for example on how long you may keep them and whether you may share them.
 
 ## Security
 
-- Keys are read from the credential store or the environment at the moment a request is made. No tool returns them, and `status` only says whether one is stored.
-- Keys are removed from error messages and from the replies saved in `raw/`. Request addresses never appear in an error.
+- litquery reads a key from the credential store or the environment at the moment it makes a request. No tool returns a key, and litquery removes keys from error messages and from the replies it saves.
 - The server talks to its client over standard input and output and opens no network port.
-- Requests go to the seven services above and nowhere else. There is no telemetry, and Crossref receives a contact email only if you stored one.
-
-## Development
-
-```
-.venv\Scripts\pip install -e ".[dev]"
-.venv\Scripts\python -m pytest
-```
-
-About a thousand tests run in under two minutes without network access. The services are simulated.
+- Requests go only to the seven services named above, and litquery sends no telemetry.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+litquery is released under the [MIT license](LICENSE).
